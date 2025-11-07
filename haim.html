@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海绵宝宝系列介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0ff 0%, #00f 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .main-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: #fff;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .intro {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            color: #fff;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .characters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .character-card {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .character-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .character-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background-size: cover;
+            background-position: center;
+            border: 4px solid #fff;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .spongebob { background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiBmaWxsPSIjRkZEQjAwIi8+Cjx0ZXh0IHg9IjYwIiB5PSI3MCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSIjMDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7lsIHpnaI8L3RleHQ+Cjwvc3ZnPg=='); }
+        .patrick { background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiBmaWxsPSIjRkY2OTk0IiByeD0iNjAiLz4KPHRleHQgeD0iNjAiIHk9IjcwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiMwMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWkquWkjzwvdGV4dD4KPC9zdmc+'); }
+        .squidward { background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiBmaWxsPSIjODhEQjhGIi8+Cjx0ZXh0IHg9IjYwIiB5PSI3MCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmaWxsPSIjMDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7nurXkupw8L3RleHQ+Cjwvc3ZnPg=='); }
+
+        .character-name {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            color: #fff;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .character-desc {
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            color: #fff;
+            line-height: 1.6;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .series-table {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .table-title {
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            color: #fff;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        .feedback-section {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .feedback-title {
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            color: #fff;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .feedback-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .form-input, .form-textarea {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            .characters {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .character-avatar {
+                width: 100px;
+                height: 100px;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            th, td {
+                padding: 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            .main-title {
+                font-size: 1.8rem;
+            }
+
+            .character-avatar {
+                width: 80px;
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="main-title">海绵宝宝系列介绍</h1>
+            <p class="intro">
+                海绵宝宝是一只黄色的方形海绵，住在太平洋深处风光优美无人知道的比基尼海滩水域下。
+                那里是一个没有忧愁的世界，住着一群快乐的海洋生物。
+            </p>
+        </div>
+
+        <div class="characters">
+            <div class="character-card">
+                <div class="character-avatar spongebob"></div>
+                <h3 class="character-name">海绵宝宝</h3>
+                <p class="character-desc">
+                    是动画片《海绵宝宝》系列中的主角，超级活泼可爱，给人带来快乐。
+                </p>
+            </div>
+
+            <div class="character-card">
+                <div class="character-avatar patrick"></div>
+                <h3 class="character-name">派大星</h3>
+                <p class="character-desc">
+                    粉红色的海星，很可爱，和海绵宝宝交情最好。
+                </p>
+            </div>
+
+            <div class="character-card">
+                <div class="character-avatar squidward"></div>
+                <h3 class="character-name">章鱼哥</h3>
+                <p class="character-desc">
+                    大鼻子章鱼，对艺术有执着的追求，本质上是一个善良且有正义感的章鱼。
+                </p>
+            </div>
+        </div>
+
+        <div class="series-table">
+            <h2 class="table-title">系列作品信息</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>系列</th>
+                        <th>日期</th>
+                        <th>集数</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>海绵宝宝</td>
+                        <td>2008年10月23日</td>
+                        <td>60集</td>
+                    </tr>
+                    <tr>
+                        <td>海绵宝宝</td>
+                        <td>2008年10月23日</td>
+                        <td>60集</td>
+                    </tr>
+                    <tr>
+                        <td>海绵宝宝</td>
+                        <td>2008年10月23日</td>
+                        <td>60集</td>
+                    </tr>
+                    <tr>
+                        <td>海绵宝宝</td>
+                        <td>2008年10月23日</td>
+                        <td>60集</td>
+                    </tr>
+                    <tr>
+                        <td>海绵宝宝</td>
+                        <td>2008年10月23日</td>
+                        <td>60集</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="feedback-section">
+            <h2 class="feedback-title">对我们的建议</h2>
+            <form class="feedback-form">
+                <input type="text" class="form-input" placeholder="您的姓名" required>
+                <input type="email" class="form-input" placeholder="您的邮箱" required>
+                <textarea class="form-textarea" placeholder="请输入您的建议..." required></textarea>
+                <button type="submit" class="submit-btn">提交建议</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // 表单提交处理
+        document.querySelector('.feedback-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 获取表单数据
+            const name = this.querySelector('input[type="text"]').value;
+            const email = this.querySelector('input[type="email"]').value;
+            const suggestion = this.querySelector('textarea').value;
+            
+            // 简单验证
+            if (name && email && suggestion) {
+                alert(`感谢您的建议，${name}！\n我们会认真考虑您的意见。`);
+                this.reset(); // 重置表单
+            } else {
+                alert('请填写完整信息！');
+            }
+        });
+
+        // 平滑滚动效果
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // 添加滚动动画效果
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // 观察所有卡片元素
+        document.querySelectorAll('.character-card, .series-table, .feedback-section').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
